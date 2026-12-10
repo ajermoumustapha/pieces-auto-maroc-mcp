@@ -3,7 +3,7 @@
  * Plugin Name:       Pieces Auto Maroc – Catalogue MCP
  * Plugin URI:        https://github.com/
  * Description:       Public, read-only MCP server (Model Context Protocol, Streamable HTTP) that lets AI assistants search a WooCommerce car-parts catalogue by part, car brand, model, year or OEM reference.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            HELPIECES SARL – pieces-auto-maroc.com
@@ -22,7 +22,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'PAMMCP_VERSION', '1.0.0' );
+define( 'PAMMCP_VERSION', '1.0.1' );
 
 /* ---------------------------------------------------------------------------
  * Settings (all overridable with filters)
@@ -53,7 +53,7 @@ function pammcp_shop_info() {
 
 /** One line about how to order (or why ordering is paused). */
 function pammcp_ordering_note() {
-	return (string) apply_filters( 'pammcp_ordering_note', 'Order on the product page.' );
+	return (string) apply_filters( 'pammcp_ordering_note', 'Orders are placed on the product page.' );
 }
 
 /** Requests allowed per IP per minute. */
@@ -143,11 +143,12 @@ function pammcp_reference( $title ) {
 function pammcp_part( $p, $full = false ) {
 	$title = html_entity_decode( $p->get_name(), ENT_QUOTES, 'UTF-8' );
 	$term  = pammcp_vehicle_term( $p );
+	$clean = trim( preg_replace( '/\s*[>»].*$/u', '', $title ), " =-\u{2013}" );
 	$img   = $p->get_image_id() ? wp_get_attachment_image_url( $p->get_image_id(), 'woocommerce_single' ) : '';
 	$price = (float) $p->get_price();
 	$out   = array(
 		'id'            => $p->get_id(),
-		'name'          => $title,
+		'name'          => $clean,
 		'price'         => $price > 0 ? $price : null,
 		'currency'      => function_exists( 'get_woocommerce_currency' ) ? get_woocommerce_currency() : null,
 		'in_stock'      => $p->is_in_stock(),
@@ -208,7 +209,7 @@ function pammcp_tools() {
 		array(
 			'name'        => 'search_parts',
 			'title'       => 'Search parts',
-			'description' => 'Search the car-parts catalogue. Write the part and the car, e.g. "pare-choc avant Dacia Logan" or "phare gauche Clio 4". Optional filters: brand, model, year. Returns products with price, stock, compatible vehicle, OEM reference and product URL.',
+			'description' => 'Searches the car-parts catalogue. The query is a part and/or car name, e.g. "pare-choc avant Dacia Logan". Optional filters: brand, model, year. Returns products with price, stock, compatible vehicle, OEM reference and product URL.',
 			'inputSchema' => array(
 				'type'       => 'object',
 				'properties' => array(
@@ -369,7 +370,6 @@ function pammcp_tool_search( $a ) {
 		'query_used' => $s,
 		'count'      => count( $out ),
 		'results'    => $out,
-		'tip'        => $out ? 'Confirm the part with its OEM reference or a photo before buying.' : 'No match. Try fewer words (part + model) or use list_vehicles.',
 		'ordering'   => pammcp_ordering_note(),
 	);
 }
@@ -503,7 +503,7 @@ function pammcp_rpc( $m ) {
 					'protocolVersion' => $v,
 					'capabilities'    => array( 'tools' => array( 'listChanged' => false ) ),
 					'serverInfo'      => array( 'name' => sanitize_title( get_bloginfo( 'name' ) ) ?: 'catalog-mcp', 'title' => get_bloginfo( 'name' ), 'version' => PAMMCP_VERSION ),
-					'instructions'    => (string) apply_filters( 'pammcp_instructions', 'Car-parts catalogue. Use search_parts with the part and the car, or find_by_reference with an OEM number. ' . pammcp_ordering_note() ),
+					'instructions'    => (string) apply_filters( 'pammcp_instructions', 'Read-only car-parts catalogue. search_parts searches by part and car; find_by_reference searches by OEM number. Results include product URLs.' ),
 				)
 			);
 		case 'ping':
