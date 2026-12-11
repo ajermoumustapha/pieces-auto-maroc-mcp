@@ -18,6 +18,11 @@ It runs in production on **[pieces-auto-maroc.com](https://pieces-auto-maroc.com
 
 Any MCP client that supports remote Streamable HTTP servers can use the same URL.
 
+## Listings
+
+- **Glama:** [Pieces Auto Maroc on Glama](https://glama.ai/mcp/connectors/io.github.ajermoumustapha/pieces-auto-maroc-mcp). Browse the tools and try the server online before connecting it.
+- **Official MCP Registry:** `io.github.ajermoumustapha/pieces-auto-maroc-mcp` ([registry entry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.ajermoumustapha/pieces-auto-maroc-mcp))
+
 ## Tools
 
 | Tool | What it does |
