@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ajermoumustapha/pieces-auto-maroc-mcp",
+  "title": "Pieces Auto Maroc",
+  "description": "Search car body and lighting parts sold in Morocco by car, model, year or OEM reference.",
+  "version": "1.0.1",
+  "websiteUrl": "https://pieces-auto-maroc.com/assistant-ia-mcp-catalogue-pieces-auto/",
+  "repository": {
+    "url": "https://github.com/ajermoumustapha/pieces-auto-maroc-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://pieces-auto-maroc.com/mcp"
+    }
+  ]
+}
