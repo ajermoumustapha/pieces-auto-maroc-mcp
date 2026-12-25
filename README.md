@@ -43,6 +43,32 @@ curl -X POST https://pieces-auto-maroc.com/mcp \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search_parts","arguments":{"query":"pare-choc avant Logan","year":2010,"limit":3}}}'
 ```
 
+## Run locally (stdio)
+
+Prefer to run the server on your own machine? `server.mjs` is a standalone, dependency-free MCP server (Node.js 18+) with the same 5 tools. It reads the shop's public WooCommerce Store API, so it needs no API key and no account.
+
+```bash
+git clone https://github.com/ajermoumustapha/pieces-auto-maroc-mcp
+cd pieces-auto-maroc-mcp
+node server.mjs
+```
+
+Claude Desktop / Cursor configuration:
+
+```json
+{
+  "mcpServers": {
+    "pieces-auto-maroc": {
+      "command": "node",
+      "args": ["/path/to/pieces-auto-maroc-mcp/server.mjs"]
+    }
+  }
+}
+```
+
+Optional environment variable: `PAM_BASE_URL` (default `https://pieces-auto-maroc.com`).
+
+
 ## Install on your own WooCommerce shop
 
 This repository contains a standalone WordPress plugin, `pieces-auto-maroc-mcp.php`.
