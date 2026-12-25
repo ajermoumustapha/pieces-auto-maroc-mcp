@@ -1,0 +1,15 @@
+{
+  "name": "pieces-auto-maroc-mcp",
+  "version": "1.1.0",
+  "description": "MCP server for the Pieces Auto Maroc car-parts catalogue: search body and lighting parts sold in Morocco by car, part or OEM reference (prices in MAD). Read-only, no API key.",
+  "type": "module",
+  "main": "server.mjs",
+  "bin": { "pieces-auto-maroc-mcp": "server.mjs" },
+  "scripts": { "start": "node server.mjs" },
+  "engines": { "node": ">=18" },
+  "files": ["server.mjs", "README.md", "LICENSE"],
+  "keywords": ["mcp", "model-context-protocol", "car-parts", "auto-parts", "morocco", "woocommerce", "oem"],
+  "repository": { "type": "git", "url": "https://github.com/ajermoumustapha/pieces-auto-maroc-mcp.git" },
+  "homepage": "https://pieces-auto-maroc.com/assistant-ia-mcp-catalogue-pieces-auto/",
+  "license": "MIT"
+}
